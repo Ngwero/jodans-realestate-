@@ -8,7 +8,7 @@
     "dev": "concurrently -k -n api,web,company -c blue,green,magenta \"npm run dev:api\" \"npm run dev:web\" \"npm run dev:company\"",
     "dev:web": "vite",
     "dev:api": "node server/index.js",
-    "dev:company": "python3 -m http.server 8080 --bind 127.0.0.1 --directory ../palace",
+    "dev:company": "python3 -m http.server 8080 --bind 127.0.0.1 --directory company",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",

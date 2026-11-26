@@ -13,7 +13,7 @@ const port = Number(process.env.PORT || 4000)
 const webDirectory = process.env.NODE_ENV === 'production'
   ? fileURLToPath(new URL('../dist/', import.meta.url))
   : undefined
-const companyDirectory = fileURLToPath(new URL('../../palace/', import.meta.url))
+const companyDirectory = fileURLToPath(new URL('../company/', import.meta.url))
 const app = createApp(supabase, {
   webDirectory,
   companyDirectory: webDirectory && fs.existsSync(companyDirectory) ? companyDirectory : undefined,
