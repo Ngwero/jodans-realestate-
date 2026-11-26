@@ -41,3 +41,37 @@ test('production serves the SPA and assets without swallowing API routes', async
     await rm(directory, { recursive: true, force: true })
   }
 })
+
+test('production serves the company site at / and the marketplace at /marketplace', async () => {
+  const directory = await mkdtemp(path.join(tmpdir(), 'jodans-web-'))
+  const company = await mkdtemp(path.join(tmpdir(), 'jodans-company-'))
+  await mkdir(path.join(directory, 'assets'))
+  await mkdir(path.join(company, 'assets', 'css'), { recursive: true })
+  await writeFile(path.join(directory, 'index.html'), '<!doctype html><title>Jodans</title><div id="root"></div>')
+  await writeFile(path.join(directory, 'assets', 'app.js'), 'window.loaded = true')
+  await writeFile(path.join(company, 'home.html'), '<!doctype html><title>Company</title><h1>Jodans Concepts</h1>')
+  await writeFile(path.join(company, 'assets', 'css', 'site.css'), 'body{}')
+  const supabase = {
+    from() { return { select() { return { async limit() { return { error: null } } } } } },
+  }
+  const server = createApp(supabase, { webDirectory: directory, companyDirectory: company }).listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  const base = `http://127.0.0.1:${server.address().port}`
+  try {
+    const home = await fetch(base + '/')
+    assert.equal(home.status, 200)
+    assert.match(await home.text(), /Jodans Concepts/)
+    const market = await fetch(base + '/marketplace')
+    assert.equal(market.status, 200)
+    assert.match(await market.text(), /<div id="root">/)
+    assert.equal((await fetch(base + '/host/login')).status, 200)
+    assert.equal((await fetch(base + '/assets/app.js')).status, 200)
+    const css = await fetch(base + '/assets/css/site.css')
+    assert.equal(css.status, 200)
+    assert.match(css.headers.get('content-type'), /css/)
+  } finally {
+    await new Promise(resolve => server.close(resolve))
+    await rm(directory, { recursive: true, force: true })
+    await rm(company, { recursive: true, force: true })
+  }
+})

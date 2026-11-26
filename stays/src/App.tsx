@@ -23,6 +23,7 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/marketplace" element={<HomePage />} />
           <Route path="/stay/:id" element={<StayPage />} />
           <Route path="/verify-email" element={<AccountAction key="verify" kind="verify" />} />
           <Route path="/reset-password" element={<AccountAction key="reset" kind="reset" />} />

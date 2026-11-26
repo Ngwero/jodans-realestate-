@@ -97,7 +97,7 @@ export function listingChanges(body) {
   return Object.fromEntries(fields.filter(key => Object.hasOwn(body, key)).map(key => [key, body[key]]))
 }
 
-export function createApp(supabase, { webDirectory, mailTransport, appUrl = process.env.APP_URL || 'https://www.jodansconcepts.com' } = {}) {
+export function createApp(supabase, { webDirectory, companyDirectory, mailTransport, appUrl = process.env.APP_URL || 'https://www.jodansconcepts.com' } = {}) {
   const { readDb, writeDb } = createDatabase(supabase)
   const secret = signingSecret()
   const auth = createAuth(supabase, secret)
@@ -591,7 +591,15 @@ export function createApp(supabase, { webDirectory, mailTransport, appUrl = proc
 
   if (webDirectory) {
     const directory = path.resolve(webDirectory)
+    const companyRoot = companyDirectory ? path.resolve(companyDirectory) : undefined
+    if (companyRoot) {
+      app.get('/', (_req, res) => {
+        res.set('Cache-Control', 'no-cache')
+        res.sendFile(path.join(companyRoot, 'home.html'))
+      })
+    }
     app.use(express.static(directory, { index: false }))
+    if (companyRoot) app.use(express.static(companyRoot, { index: false }))
     app.get(/.*/, (req, res, next) => {
       if (path.extname(req.path) || req.path.split('/').some(part => part.startsWith('.')) || !req.accepts('html')) return next()
       res.set('Cache-Control', 'no-cache')

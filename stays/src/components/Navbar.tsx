@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { BrandLogo } from './BrandLogo'
 import { PLATFORM_URL } from '../lib/platform'
 
@@ -7,6 +7,8 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const menuId = useId()
+  const { pathname } = useLocation()
+  const onMarketplace = pathname === '/' || pathname === '/marketplace' || pathname.startsWith('/stay/')
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -32,7 +34,7 @@ export function Navbar() {
           <a href={PLATFORM_URL} className="nav-link">
             Company
           </a>
-          <Link to="/" className="nav-link on">
+          <Link to="/marketplace" className={`nav-link${onMarketplace ? ' on' : ''}`}>
             Marketplace
           </Link>
           <Link to="/backend" className="nav-link" onClick={() => setOpen(false)}>
@@ -63,7 +65,7 @@ export function Navbar() {
           <a href={PLATFORM_URL} className="nav-drawer-link" onClick={() => setOpen(false)}>
             Company
           </a>
-          <Link to="/" className="nav-drawer-link" onClick={() => setOpen(false)}>
+          <Link to="/marketplace" className="nav-drawer-link" onClick={() => setOpen(false)}>
             Marketplace
           </Link>
           <Link to="/backend" className="nav-drawer-link" onClick={() => setOpen(false)}>

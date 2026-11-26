@@ -1,6 +1,16 @@
 (function($) {
 	
 	"use strict";
+
+	// The live site serves listings at /marketplace. Local company pages run on another port.
+	function useLocalMarketplace() {
+		if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return
+		document.querySelectorAll('a[href="/marketplace"]').forEach(function (link) {
+			link.href = 'http://127.0.0.1:5173/marketplace'
+		})
+	}
+	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', useLocalMarketplace)
+	else useLocalMarketplace()
 	
 	
 	//Hide Loading Box (Preloader)
