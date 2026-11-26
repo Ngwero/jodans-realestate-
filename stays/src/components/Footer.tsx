@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import { BrandLogo } from './BrandLogo'
 import { PLATFORM_URL } from '../lib/platform'
 
@@ -6,9 +5,9 @@ export function Footer() {
   return (
     <footer className="footer footer-slim">
       <div className="footer-brand-row">
-        <Link to="/" aria-label="Jodans Concepts home">
+        <a href={PLATFORM_URL} aria-label="Jodans Concepts">
           <BrandLogo compact />
-        </Link>
+        </a>
       </div>
       <div className="footer-bottom">
         <span>

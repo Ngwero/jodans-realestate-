@@ -25,16 +25,16 @@ export function Navbar() {
   return (
     <header className={`nav${scrolled || open ? ' scrolled' : ''}`}>
       <div className="nav-inner">
-        <Link to="/" className="brand" aria-label="Jodans Concepts home" onClick={() => setOpen(false)}>
+        <a href={PLATFORM_URL} className="brand" aria-label="Jodans Concepts">
           <BrandLogo compact />
-        </Link>
+        </a>
         <nav className="nav-links" aria-label="Primary">
-          <Link to="/" className="nav-link on">
-            Properties
-          </Link>
           <a href={PLATFORM_URL} className="nav-link">
             Company
           </a>
+          <Link to="/" className="nav-link on">
+            Marketplace
+          </Link>
           <Link to="/backend" className="nav-link" onClick={() => setOpen(false)}>
             Sign in
           </Link>
@@ -61,10 +61,10 @@ export function Navbar() {
       <div id={menuId} className={`nav-drawer${open ? ' open' : ''}`} hidden={!open}>
         <div className="nav-drawer-panel">
           <a href={PLATFORM_URL} className="nav-drawer-link" onClick={() => setOpen(false)}>
-            Jodans Concepts
+            Company
           </a>
           <Link to="/" className="nav-drawer-link" onClick={() => setOpen(false)}>
-            All homes
+            Marketplace
           </Link>
           <Link to="/backend" className="nav-drawer-link" onClick={() => setOpen(false)}>
             Backend portal
